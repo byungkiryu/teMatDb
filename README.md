@@ -55,13 +55,17 @@ Run the unpacking step before using the full offline collection. The tables reta
 the original column names, including historical compatibility flags.
 
 The curated subset has 272 samples from 262 publications, 14,717 original
-points and 56,641 rows on a 2 K grid. The public viewer uses a separate metadata table for presentation.
+points and 56,641 rows on a 2 K grid. The Excel workbooks retain their original worksheets, annotations and formulas.
+The public viewer uses a separate metadata table for presentation.
 
 ## Key data directories
 
 ### 🔸 teMatDb v1.1.6
 
-- Metadata:  
+- Original metadata workbook:  
+  `./_tematdb_v1.1.6_metadata-20250514.xlsx`
+
+- Viewer metadata:  
   `./_tematdb_v1.1.6_metadata-20250514.csv`
 
 - Raw Excel (digitized numerical values in columns N–U, with headers and units):  
