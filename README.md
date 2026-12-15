@@ -54,6 +54,11 @@ from the repository root. The reference data contain 272 samples from 262
 publications, 14,717 original points and 56,641 rows on a 2 K grid.
 Offline figure scripts write to `FIGURES/generated/`.
 
+In these public processing tables, the `transport_` prefix identifies
+compatibility and readability flags. The intermediate compatibility files
+are in `120_transport_compatible/` under the offline data directory.
+The measured values, sample IDs and published teMatDb272 tables are unchanged.
+
 ## Key data directories
 
 ### 🔸 teMatDb v1.1.6

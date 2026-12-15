@@ -1,0 +1,17 @@
+.streamlit/secrets.toml
+.env
+.venv/
+__pycache__/
+*.py[cod]
+*.bak
+*.orig
+*.bundle
+*.tar
+*.zip
+.DS_Store
+FIGURES/generated/
+/private/
+*.pem
+*.key
+*.pkl
+*.db

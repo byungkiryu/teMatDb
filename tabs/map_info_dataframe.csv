@@ -1,0 +1,10 @@
+City,color,radius,site,latitude,longitude
+"Changon, Korea",KERI,300,KERI,35.19,128.72
+"Changon, Korea",domestic,250,KIMS,35.21,128.68
+"Seoul, Korea",domestic,250,Seoul National University,37.46,126.95
+"Daejeon, Korea",domestic,250,KAIST,36.37,127.36
+"Koln, Germany",international,250,DLR,50.86,7.12
+"Coventry, UK",international,250,University of Warwick,52.38,-1.56
+"Milan, Italy",international,250,Univ of Milano bicocca,45.51,9.21
+"Tsukuba, Japan",international,250,AIST,36.05,140.12
+"Tsukuba, Japan",international,250,NIMS,36.06,140.12

@@ -1,0 +1,10 @@
+streamlit>=1.40,<2
+numpy
+pandas>=2.1,<4
+scipy
+matplotlib
+plotly
+openpyxl>=3.1.5
+pydeck
+pyparsing
+pyarrow
