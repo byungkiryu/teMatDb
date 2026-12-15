@@ -5,6 +5,18 @@
     ],
     "sha256": "ad9a99b8ffa5cc0e16de7fee5d965a57274f80897e79fc651a9c9449adb2387e"
   },
+  "data_300_tematdb_extTEP_csv/tematdb_v1.1.6_extendedTEPset_dT2K_convertedOn_20250515_130426__range_1_to_424.csv": {
+    "parts": [
+      "data_300_tematdb_extTEP_csv/tematdb_v1.1.6_extendedTEPset_dT2K.csv.xz"
+    ],
+    "sha256": "ad9a99b8ffa5cc0e16de7fee5d965a57274f80897e79fc651a9c9449adb2387e"
+  },
+  "postprocessed_Starrydata2_20250501/100_teps/20250501__tep_metadata.csv": {
+    "parts": [
+      "postprocessed_Starrydata2_20250501/100_teps/20250501__tep_metadata.csv.xz"
+    ],
+    "sha256": "7dddbb0095f486ebfd978c871b26c53dffdfa0affa38ca4a10e5757ea474b7a0"
+  },
   "postprocessed_Starrydata2_20250501/100_teps/20250501_rawdata_ZT.feather": {
     "parts": [
       "postprocessed_Starrydata2_20250501/100_teps/20250501_rawdata_ZT.feather.xz"

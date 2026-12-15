@@ -191,7 +191,9 @@ with tab_1_tep:
         st.write(':red[TEP is invalid because TEP set is incomplete..]')
     if TF_mat_complete:
         with st.expander("See rawdata of material TEPs:"):
-            st.write(df_db_csv_sample_id)
+            # Display the measured values without the processing flags.
+            st.write(df_db_csv_sample_id[["sample_id", "tepname", "Temperature", "tepvalue", "unit",
+                                          "autoTc", "autoTh", "dbname", "dbversion", "update"]])
 
     ## draw material(mat) tep
     st.subheader(":red[Transport Properties] (interpolated) (Figure)")

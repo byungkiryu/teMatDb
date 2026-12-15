@@ -1,4 +1,4 @@
-sample_id,tepname,Temperature,tepvalue,unit,autoTc,autoTh,dbname,dbversion,dbversionlabel,update,transport_compatible,TF_matzt_complete
+sample_id,tepname,Temperature,tepvalue,unit,autoTc,autoTh,dbname,dbversion,dbversionlabel,update,pykeri_compatible,TF_matzt_complete
 1,alpha,299.575404133415,6.25495706905333e-05,[V/K],299.575404133415,823.294406883835,tematdb,v1.1.6,tematdb_v1.1.6_completeTEPset_convertedOn_20250515_130240__range_1_to_424,2025-05-15 13:03:44.865946,True,True
 1,alpha,321.156895846122,7.462958415193179e-05,[V/K],299.575404133415,823.294406883835,tematdb,v1.1.6,tematdb_v1.1.6_completeTEPset_convertedOn_20250515_130240__range_1_to_424,2025-05-15 13:03:44.865946,True,True
 1,alpha,345.136331082463,8.457783053190699e-05,[V/K],299.575404133415,823.294406883835,tematdb,v1.1.6,tematdb_v1.1.6_completeTEPset_convertedOn_20250515_130240__range_1_to_424,2025-05-15 13:03:44.865946,True,True

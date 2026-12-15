@@ -51,10 +51,11 @@ The viewer needs no setup beyond the two commands above. To work offline,
 download the repository ZIP and run `python unpack_data.py` from its root.
 This restores large CSV and Feather files and verifies their SHA-256 checksums.
 
+Run the unpacking step before using the full offline collection. The tables retain
+the original column names, including historical compatibility flags.
+
 The curated subset has 272 samples from 262 publications, 14,717 original
-points and 56,641 rows on a 2 K grid. The data tables retain the reported
-values and sample IDs. The public workbooks contain the numerical data,
-headers and units. The metadata CSV excludes internal notes and contact details.
+points and 56,641 rows on a 2 K grid. The public viewer uses a separate metadata table for presentation.
 
 ## Key data directories
 
