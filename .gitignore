@@ -15,3 +15,11 @@ FIGURES/generated/
 *.key
 *.pkl
 *.db
+
+# Offline tables
+/data_300_tematdb_extTEP_csv/tematdb_v1.1.6_extendedTEPset_dT2K.csv
+/postprocessed_Starrydata2_20250501/100_teps/20250501_rawdata_ZT.feather
+/postprocessed_Starrydata2_20250501/100_teps/20250501_rawdata_alpha.feather
+/postprocessed_Starrydata2_20250501/100_teps/20250501_rawdata_kappa.feather
+/postprocessed_Starrydata2_20250501/100_teps/20250501_rawdata_rho.feather
+/postprocessed_Starrydata2_20250501/300_extended_teps/extendedZTset_4K.feather

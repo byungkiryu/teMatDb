@@ -1,0 +1,40 @@
+{
+  "data_300_tematdb_extTEP_csv/tematdb_v1.1.6_extendedTEPset_dT2K.csv": {
+    "parts": [
+      "data_300_tematdb_extTEP_csv/tematdb_v1.1.6_extendedTEPset_dT2K.csv.xz"
+    ],
+    "sha256": "ad9a99b8ffa5cc0e16de7fee5d965a57274f80897e79fc651a9c9449adb2387e"
+  },
+  "postprocessed_Starrydata2_20250501/100_teps/20250501_rawdata_ZT.feather": {
+    "parts": [
+      "postprocessed_Starrydata2_20250501/100_teps/20250501_rawdata_ZT.feather.xz"
+    ],
+    "sha256": "3dadbdb057b44fd6258330c7e7ce691d4de689778fa5fcc8297afd6aaaa45da3"
+  },
+  "postprocessed_Starrydata2_20250501/100_teps/20250501_rawdata_alpha.feather": {
+    "parts": [
+      "postprocessed_Starrydata2_20250501/100_teps/20250501_rawdata_alpha.feather.xz"
+    ],
+    "sha256": "02ddbfa830e68a54a339decad71e8bd549452bf6c041b0bf989ec5e8656a9d41"
+  },
+  "postprocessed_Starrydata2_20250501/100_teps/20250501_rawdata_kappa.feather": {
+    "parts": [
+      "postprocessed_Starrydata2_20250501/100_teps/20250501_rawdata_kappa.feather.xz"
+    ],
+    "sha256": "c34014777a0870e78753ee7e281c6428c645842994384780672794d2ba8bb681"
+  },
+  "postprocessed_Starrydata2_20250501/100_teps/20250501_rawdata_rho.feather": {
+    "parts": [
+      "postprocessed_Starrydata2_20250501/100_teps/20250501_rawdata_rho.feather.xz"
+    ],
+    "sha256": "08863c595b00d3baacfa3f919daa6e34a0ea4608ba643a0d51f02a0b2fdbf383"
+  },
+  "postprocessed_Starrydata2_20250501/300_extended_teps/extendedZTset_4K.feather": {
+    "parts": [
+      "postprocessed_Starrydata2_20250501/300_extended_teps/extendedZTset_4K.feather.xz.part01",
+      "postprocessed_Starrydata2_20250501/300_extended_teps/extendedZTset_4K.feather.xz.part02",
+      "postprocessed_Starrydata2_20250501/300_extended_teps/extendedZTset_4K.feather.xz.part03"
+    ],
+    "sha256": "3157efa87ee7c44e22243469aab0905f2649300b54804f57fa64c880bfb354bf"
+  }
+}

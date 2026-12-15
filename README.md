@@ -45,28 +45,25 @@ The viewer reads teMatDb data only. It displays the original curves alongside
 linear interpolations and compares reported ZT with ZT recalculated from the
 transport properties. Device simulation is deactivated.
 
-## Reproduce the data
+## Download the data
 
-Use a separate working copy when running the numbered processing scripts.
-They regenerate files in the data directories. For the published subset,
-run `python teMatDb_publication/generate_teMatDb272_from_teMatDbv116.py`
-from the repository root. The reference data contain 272 samples from 262
-publications, 14,717 original points and 56,641 rows on a 2 K grid.
-Offline figure scripts write to `FIGURES/generated/`.
+The viewer needs no setup beyond the two commands above. To work offline,
+download the repository ZIP and run `python unpack_data.py` from its root.
+This restores large CSV and Feather files and verifies their SHA-256 checksums.
 
-In these public processing tables, the `transport_` prefix identifies
-compatibility and readability flags. The intermediate compatibility files
-are in `120_transport_compatible/` under the offline data directory.
-The measured values, sample IDs and published teMatDb272 tables are unchanged.
+The curated subset has 272 samples from 262 publications, 14,717 original
+points and 56,641 rows on a 2 K grid. The data tables retain the reported
+values and sample IDs. The public workbooks contain the numerical data,
+headers and units. The metadata CSV excludes internal notes and contact details.
 
 ## Key data directories
 
 ### 🔸 teMatDb v1.1.6
 
 - Metadata:  
-  `./_tematdb_v1.1.6_metadata-20250514.xlsx`
+  `./_tematdb_v1.1.6_metadata-20250514.csv`
 
-- Raw Excel (digitized):  
+- Raw Excel (digitized numerical values in columns N–U, with headers and units):  
   `./data_000_tematdb_raw_excel/_tematdb_tep_excel_v1.1.6_{:05d}-{:05d}.xlsx`
 
 - Raw CSV converted in a single file:  
@@ -89,7 +86,9 @@ The measured values, sample IDs and published teMatDb272 tables are unchanged.
 ### 🔸 Starrydata2 subset (processed version: 20250501)
 
 [Downloadable Starrydata2 files](./postprocessed_Starrydata2_20250501/) are for offline use.
-The Streamlit viewer does not load these files.
+The Streamlit viewer does not load these files. Download the repository ZIP
+and run `python unpack_data.py` for the original filenames listed below.
+The large 4 K table is stored in three parts that the script joins automatically.
 
 The teMatDb team processed the [Starrydata project](https://starrydata.github.io/hp/)
 snapshot 250501-0300, including temperature alignment and classical and Sc-ZT
@@ -193,6 +192,6 @@ When citing this dataset or the related paper, please refer to:
 
 ## 📄 License
 
-- The public viewer and processing scripts use the [MIT License](LICENSE).
+- The public viewer and data extraction script use the [MIT License](LICENSE).
 - The teMatDb data are © 2025 Byungki Ryu, distributed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 - Starrydata2 data retain the terms and attribution described above.
