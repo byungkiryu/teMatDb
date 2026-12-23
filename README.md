@@ -22,7 +22,7 @@ These tools have also been applied to the world's largest thermoelectric databas
 
 ---
 
-## 📦 teMatDb272: Published Dataset (2025) — *Published on arXiv*, to be submitted to *Scientific Data*
+## 📦 teMatDb272: Published Dataset (2025) — *Published on arXiv*, yet to be submitted/published
 
 This is the curated dataset used in the following manuscript:
 
