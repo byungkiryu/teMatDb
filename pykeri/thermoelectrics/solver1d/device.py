@@ -129,22 +129,47 @@ class Device:
         
         return tau
     
+    # @property
+    # def K_TE(self):
+    #     """
+    #     To define "K_TE", "global_env" is needed.
+    #     """
+    #     result = 0
+    #     for leg, env, mult in zip(self.legs, self.envs, self.multipliers):
+    #         result += leg.steadystate.K_TE * env.deltaT * mult
+    #     return result / self.global_env.deltaT
     @property
-    def K_TE(self):
+    def K_TE(self):  ## deltaT = 0 issue solved, 2026-12-17 pm10, with ChatGPT 6.3Astra Pro
         """
         To define "K_TE", "global_env" is needed.
         """
+        deltaT = self.global_env.deltaT
+        same_deltaT = all(env.deltaT == deltaT for env in self.envs)
+    
         result = 0
-        for leg, env, mult in zip(self.legs, self.envs, self.multipliers):
-            result += leg.steadystate.K_TE * env.deltaT * mult
-        return result / self.global_env.deltaT
+        if same_deltaT:
+            for leg, mult in zip(self.legs, self.multipliers):
+                result += leg.steadystate.K_TE * mult
+    
+        elif deltaT == 0:
+            result = np.nan
+    
+        else:
+            for leg, env, mult in zip(self.legs, self.envs, self.multipliers):
+                result += leg.steadystate.K_TE * env.deltaT * mult
+            result /= deltaT
+    
+        return result
     
     @property
     def alphaBar(self):
         """
         To define "alphaBar", "global_env" is needed.
         """
-        return self.Vgen / self.global_env.deltaT
+        if self.global_env.deltaT == 0:
+            return np.nan
+        else:
+            return self.Vgen / self.global_env.deltaT
     
     @property
     def gamma(self):
@@ -181,6 +206,18 @@ class Device:
     @property
     def efficiency(self):
         return self.power / self.QhA
+    
+    @property
+    def efficiency_formular(self):
+        return self.power / self.QhA_formular
+    
+    @property
+    def COP(self):
+        return self.QcA / self.power
+    
+    @property
+    def COP_formular(self):
+        return self.QcA_formular / self.power
     
     @property
     def etaMax_ZTB(self):
@@ -336,6 +373,7 @@ class Device:
         return is_convergent
     
     def run_with_given_I(self, I, given_no_loop=None, max_no_loop = 100, abs_tol=1e-6, quiet=True):
+        all_convergent = True
         for idx, leg in enumerate(self.legs):
             if leg.pn_type == 'n':
                 is_convergent = leg.steadystate.solve(given_no_loop=given_no_loop, max_no_loop = max_no_loop, abs_tol=abs_tol, given_I=-I, quiet=quiet)
@@ -343,11 +381,14 @@ class Device:
                 is_convergent = leg.steadystate.solve(given_no_loop=given_no_loop, max_no_loop = max_no_loop, abs_tol=abs_tol, given_I=I, quiet=quiet)
             if not is_convergent:
                 #warnings.warn("%dth leg did NOT converge: |T-T'| L1 norm > abs_tol=1e-6." % idx)
+                all_convergent = False
                 print("\t\tT diverges {:3d}th leg: int|T-T'|dx/L > abs_tol={:g}.".format(idx,abs_tol))
         self.I = I
         self.update_circuit_values()
 
-        return is_convergent
+        return all_convergent
+        # return is_convergent ## Previously 
+    
 ## Note: this function, given I, update T.
 ## Note: this function has a convergent return. However, it only returns the temperature convergence. We need current convergence checker.
     
@@ -730,7 +771,8 @@ class Device:
                 "voltage":self.Vgen - self.I*self.R_TE,
                 "power":self.power,
                 "efficiency":self.efficiency,
-                "efficiency_cpm":self.power/self.QhA_cpm,
+                # "efficiency_cpm":self.power/self.QhA_cpm,
+                "efficiency_cpm": self.power/self.QhA_cpm if deltaT != 0 else np.nan,
 
                 
                 "Zgeneral":self.Zgeneral,
@@ -766,8 +808,10 @@ class Device:
                 "QcA_peltier_cpm":self.QcA_peltier_cpm,
                 "QcA_joule_cpm":self.QcA_joule_cpm,
                 
-                "hidden1":self.tau/deltaT,
-                "hidden2":self.beta/deltaT,
+                # "hidden1":self.tau/deltaT,
+                # "hidden2":self.beta/deltaT,
+                "hidden1": self.tau/deltaT if deltaT != 0 else np.nan,
+                "hidden2": self.beta/deltaT if deltaT != 0 else np.nan,
  
                 "etaMax_ZTB":self.etaMax_ZTB,
                 "etaMax_ZT0":self.etaMax_ZT0,

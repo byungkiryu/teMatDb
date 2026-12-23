@@ -67,7 +67,11 @@ class SteadyState:
         inverseK= integrate( 1/kappa, x ) *1/A       # corrected by RBk 170607 10:36 // L/A -> 1/A
         K_TE= 1/inverseK
         
-        alphaBar = Vgen/deltaT
+        # alphaBar = Vgen/deltaT
+        if (deltaT == 0):
+            alphaBar = np.nan  ## Warning. it can be non zero in case of segmented leg.
+        else:
+            alphaBar = Vgen/deltaT
         rhoBar   = R_TE*(A/L)
         kappaBar = K_TE*(L/A)
         Zgeneral = alphaBar**2 / R_TE/K_TE
@@ -174,9 +178,15 @@ class SteadyState:
 
         ########## finally calculate tau and beta 
         tau_alphaBar_deltaT  = (1/(1 * Th)) * ( (alphaBar-alpha[0])*Th + K_TE * delTstar1_over_J ) * (Th/1)   ## is this correct? should alphaBar computed again?
+        Peltier_h = alpha[0]*Th - K_TE*delTstar1_over_J
+        Peltier_c = Peltier_h - Vgen
+        
+        self.report_dict['Peltier_h'] = Peltier_h
+        self.report_dict['Peltier_c'] = Peltier_c
+        
         if (alphaBar == 0.0) or (deltaT == 0.0):
 #        if( J == 0):
-            tau =0
+            tau = np.nan ## Warning: don't need to be zero in case of segmented (inhomogeneous case 2026-12-17 10pm)
         else:
             tau = tau_alphaBar_deltaT / alphaBar / deltaT        
             # tau  = (1/(alphaBar * Th)) * ( (alphaBar-alpha[0])*Th + K_TE * delTstar1_over_J ) * (Th/deltaT)   ## is this correct? should alphaBar computed again?
@@ -201,11 +211,25 @@ class SteadyState:
         FFJ2 = FF2 * J*J        
         ######### Update T, tau, beta #########
         #T1(x) = T_initial(x)
-        T1 = Th - deltaT * cumintegrate(1/kappa,x) * kappaBar/L                # it can be expressed using kappaBar
-        T1 = Th - deltaT * cumintegrate(1/kappa,x) / integrate(1/kappa,x)  # it is exact solution. to reduce the misstake I use exact equation here
+        
+        ## 2026-12-17 deltaT singularity removed for T update        
+        # T1 = Th - deltaT * cumintegrate(1/kappa,x) * kappaBar/L                # it can be expressed using kappaBar
+        # T1 = Th - deltaT * cumintegrate(1/kappa,x) / integrate(1/kappa,x)  # it is exact solution. to reduce the misstake I use exact equation here
+        
+        temp_u = cumintegrate(1/kappa,x) / integrate(1/kappa,x)
+        T1 = Th - deltaT * temp_u
+        
         T3 = - (FFJ0 + FFJ1 + FFJ2) 
         delTstar = -T3[-1]       # actually I can reuse the delTstar1_over_J and delTstar2_overJJ.
-        T4 = ( T1 - Th ) * delTstar / deltaT
+        # if deltaT == 0:
+        #     # T_linear = (Tc-Th)/L*x + Th
+        #     T4 = ( T1 - Th ) * delTstar / deltaT   ## issue for deltaT = 0
+        #     T4 = - delTstar * temp_u
+        #     # T4 = delTstar * (x/L)    ## issue for deltaT = 0, using after 2026-Jan-14, fail not solved yet
+        # else:
+        # T4 = ( T1 - Th ) * delTstar / deltaT   ## issue for deltaT = 0
+        ## 2026-12-17 deltaT singularity removed for T update
+        T4 = - delTstar * temp_u
         T2 = T3 - T4
  
 #        T = T1 + T2       
@@ -214,8 +238,10 @@ class SteadyState:
 #        ZZZZZZZZZZZZZ = 0.7
 #        T_next = T_prev* ZZZZZZZZZZZZZ + (T1+T2)* (1-ZZZZZZZZZZZZZ)
         T_next = T1+T2
-        max_increment = (Th-Tc)/20
-        T_increment = T_next - T_prev
+        # max_increment = (Th-Tc)/20               ## used before 2026-Jan-14
+        # max_increment = max((Th-Tc)/20,10)       ## used before 2026-Jan-14
+        max_increment = max(np.abs(Th-Tc)/20,20)   ## using after 2026-Jan-15
+        T_increment = T_next - T_prev        
         T_increment[T_increment > max_increment] = max_increment
         T_increment[T_increment < -max_increment] = -max_increment
         T = T_prev + T_increment
@@ -428,15 +454,22 @@ class SteadyState:
     @property
     def QhA_formular(self):
         I = self.get('I')
-        alphaBar = self.get('alphaBar')
-        Th = self.env.Th
+        # alphaBar = self.get('alphaBar')
+        # Th = self.env.Th
         deltaT = self.env.deltaT
-        tau = self.get('tau')
+        # tau = self.get('tau')
         beta = self.get('beta')
         K_TE = self.get('K_TE')
-        R_TE = self.get('R_TE')
+        R_TE = self.get('R_TE')        
+        Peltier_h = self.get('Peltier_h')
         
-        result = I*alphaBar*(Th-tau*deltaT) + K_TE*deltaT - 0.5*I**2*R_TE*(1+beta)
+        # if (deltaT == 0) or (alphaBar == 0):
+        #     Peltier_h = self.get('Peltier_h')
+        # else:
+        #     Peltier_h = alphaBar*(Th-tau*deltaT)   
+        # It removes alphaBar issue at deltaT. 
+        # However, for a small deltaT, it cause a error amplication rather. 2026-12-17            
+        result = I*Peltier_h + K_TE*deltaT - 0.5*I**2*R_TE*(1+beta)        
         return result
     
     @property
@@ -446,16 +479,23 @@ class SteadyState:
     @property
     def QcA_formular(self):
         I = self.get('I')
-        alphaBar = self.get('alphaBar')
-        Tc = self.env.Tc
+        # alphaBar = self.get('alphaBar')
+        # Tc = self.env.Tc
         deltaT = self.env.deltaT
-        tau = self.get('tau')
+        # tau = self.get('tau')
         beta = self.get('beta')
         K_TE = self.get('K_TE')
         R_TE = self.get('R_TE')
-        
-        result = I*alphaBar*(Tc-tau*deltaT) + K_TE*deltaT + 0.5*I**2*R_TE*(1-beta)
+        Peltier_c = self.get('Peltier_c')
+
+        # if (deltaT == 0) or (alphaBar == 0):
+        #     Peltier_c = self.get('Peltier_c')
+        # else:
+        #     Peltier_c = alphaBar*(Tc-tau*deltaT)   
+        # # However, for a small deltaT, it cause a error amplication rather. 2026-12-17
+        result = I*Peltier_c + K_TE*deltaT + 0.5*I**2*R_TE*(1-beta)        
         return result
+
     
     @property
     def QcA(self):
