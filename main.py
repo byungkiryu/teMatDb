@@ -56,13 +56,14 @@ def load_feather(filepath):
 
 
 
-st.set_page_config(page_title="teMatDb v1.1.6")
+dbversion = "v1.1.6b"
+st.set_page_config(page_title=f"teMatDb {dbversion}")
 
 st.title("teMatDb")
 st.subheader(":blue[t]hermo:blue[e]lectric :blue[Mat]erial :blue[D]ata:blue[b]ase")
-st.markdown("""
-            - A curated high-quality thermoelectric material database, teMatDb (ver1.1.6)
-            - That can be used for data analytics, machine learning and AI
+st.markdown(f"""
+            - teMatDb {dbversion} provides curated thermoelectric data for analysis and machine learning.
+            - This revision corrects metadata for samples 15, 55 and 115. Transport properties and Sc-ZT filtering results are unchanged.
             """)
 
 
@@ -109,7 +110,6 @@ with tab_teMatDb:
 
 ## db info
 dbname = 'tematdb'
-dbversion = "v1.1.6"
 
 ## DIR setting
 DIR_00_tematdb_raw_excel         =  "data_000_tematdb_raw_excel/"
@@ -117,7 +117,7 @@ DIR_10_tematdb_converted_to_csv  =  "data_100_tematdb_csv_converted/"
 DIR_30_tematdb_extTEP_csv        =  "data_300_tematdb_extTEP_csv/"
 DIR_40_tematdb_ZT_error          =  "data_400_tematdb_ZT_error/"
 
-file_tematdb_metadata_excel   =   "_tematdb_v1.1.6_metadata-20250514.xlsx"
+file_tematdb_metadata_excel   =   "_tematdb_v1.1.6b_metadata-20261229.xlsx"
 file_tematdb_db_csv         =  DIR_10_tematdb_converted_to_csv + "tematdb_v1.1.6_completeTEPset.csv"
 file_tematdb_db_extZT_csv   =  DIR_30_tematdb_extTEP_csv       + "tematdb_v1.1.6_extendedZTset_dT2K.csv"
 file_tematdb_error_csv      =  DIR_40_tematdb_ZT_error         + "ZT_error_table_dropna.csv"

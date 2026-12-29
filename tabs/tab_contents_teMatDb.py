@@ -14,19 +14,20 @@ import streamlit as st
 
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-report_path_teMatDb272 = "../teMatDb_publication/teMatDb272_dataset_20250515/z_teMatDb_report.txt"
-REPORT_PATH_teMatDb272 = os.path.join(HERE, report_path_teMatDb272)
+DATASET = "teMatDb272_dataset_20261229"
+REPORT_PATH_teMatDb272 = os.path.join(HERE, "..", "teMatDb_publication", DATASET, "z_teMatDb_report.txt")
+DOWNLOAD_URL = f"https://github.com/byungkiryu/teMatDb/raw/main/teMatDb_publication/{DATASET}.zip"
 
 
 
 def show_report_teMatDb272():
     st.title(":red[teMatDb272]")   
-    st.markdown("👉 [Download teMatDb272](https://github.com/byungkiryu/teMatDb/tree/main/teMatDb_publication)")
+    st.markdown(f"👉 [Download teMatDb272 (ZIP)]({DOWNLOAD_URL})")
     st.header(":blue[DB publication]")           
-    with st.expander("How to constructued?", expanded=False):            
+    with st.expander("How was the dataset constructed?", expanded=False):            
         with open(REPORT_PATH_teMatDb272, "r", encoding="utf-8") as file:
             report_text = file.read()
-        st.subheader(":red[Data construction infomation] (z_teMatDb_report.txt)")
+        st.subheader(":red[Dataset and revision details] (z_teMatDb_report.txt)")
         st.text(report_text)
 
 
