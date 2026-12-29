@@ -1,8 +1,11 @@
 ## 👋 I am Byungki Ryu  
 From the **ThermoElectric Physics and Science (TES)** Team at **KERI**, Changwon, Korea.
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.15518036.svg)](https://doi.org/10.5281/zenodo.15518036)
 
-> **teMatDb v1.1.6b · 2026-12-29**
+**teMatDb on Zenodo (all versions)** [![All versions of teMatDb on Zenodo, DOI 10.5281/zenodo.15518035](https://zenodo.org/badge/DOI/10.5281/zenodo.15518035.svg)](https://doi.org/10.5281/zenodo.15518035)
+
+[How to cite](#how-to-cite) · [License](#license) · [Streamlit viewer](https://tematdb.streamlit.app/)
+
+> **teMatDb v1.1.6b · Metadata corrections on GitHub · 2026-12-29**
 >
 > We corrected four metadata values for samples 15, 55 and 115. The thermoelectric
 > property data, Sc-ZT results and selection of 272 samples are unchanged.
@@ -24,17 +27,8 @@ This effort led to the creation of:
 
 These tools have also been applied to the world's largest thermoelectric database, **Starrydata2**.
 
-📢 The method and protocol behind this high-fidelity database and filtering approach will be published soon.
-
----
-
-## 📦 teMatDb272: Published Dataset (2025) — *Published on arXiv*, yet to be submitted/published
-
-This is the curated dataset used in the following manuscript:
-
-📄 *teMatDb: A High-Quality Thermoelectric Material Database with Self-Consistent ZT Filtering*  
-📅 Submitted: 25 May 2025  
-📚 [arXiv:2505.19150](https://doi.org/10.48550/arXiv.2505.19150)
+The [preprint](https://doi.org/10.48550/arXiv.2505.19150) describes the original
+teMatDb272 dataset and the self-consistent ZT (Sc-ZT) filtering method.
 
 ---
 
@@ -89,17 +83,7 @@ Located in:
 
 ---
 
-## 📦 teMatDb272: Published Dataset (2025) — *submitted to arXiv*, to be submitted to *Scientific Data*
-
-This is the curated dataset used in the manuscript:
-
-📄 *teMatDb: A High-Quality Thermoelectric Material Database with Self-Consistent ZT Filtering*  
-📅 Submitted: May 2025  
-🔗 DOI: *(to be updated after acceptance)*  
-🌐 Streamlit Viewer: https://tematdb.streamlit.app/  
-🧩 Source code: [GitHub repository](https://github.com/byungkiryu/teMatDb)
-
-### 🔹 Files in each teMatDb272 dataset
+## 📦 Files in each teMatDb272 dataset
 
 | File                          | Description |
 |-------------------------------|-------------|
@@ -138,8 +122,7 @@ This enables detection of:
 | `starryz15532`   | 15,532  | Unfiltered raw subset | figshare.com |
 
 
-📎 **Download all starryz datasets from Figshare**:  
-https://figshare.com/s/50a78a58d6a84a5b6302 (to be updated later as a persistent doi and link)
+📎 [Download the starryz datasets from Figshare](https://figshare.com/s/50a78a58d6a84a5b6302)
 
 📎 See Table 3 and Supporting Table S3 in the manuscript for full statistics.
 
@@ -153,24 +136,39 @@ designed to support multi-lab, multi-device integration and benchmarking.
 
 ---
 
-### 💡 How to Cite
+## How to cite
 
-When citing this dataset or the related paper, please refer to:
+**Corrected metadata (v1.1.6b).** This GitHub revision has no separate Zenodo DOI yet.
+Cite the original dataset and identify the sample table as
+[teMatDb272, metadata revision v1.1.6b (29 December 2026)](https://github.com/byungkiryu/teMatDb/tree/b0f8a1080013ec2ec00b5cf39c136398084e2d62/teMatDb_publication/teMatDb272_dataset_20261229).
+The [changelog](./CHANGELOG.md) lists the corrections and their sources.
+
+**Original dataset (v1.1.6).** Byungki Ryu (2025).
+*teMatDb v1.1.6: Thermoelectric Material Database*. Zenodo.
+[10.5281/zenodo.15518036](https://doi.org/10.5281/zenodo.15518036).
+The archive corresponds to [GitHub tag `v1.1.6a`](https://github.com/byungkiryu/teMatDb/releases/tag/v1.1.6a).
+
+The [all-versions DOI](https://doi.org/10.5281/zenodo.15518035) points to the
+latest version archived on Zenodo. Use it when referring to teMatDb as a whole.
+
+**Database construction and Sc-ZT filtering.** Cite the accompanying preprint.
 
 > **Byungki Ryu, Ji Hui Son, Sungjin Park, Jaywan Chung, Hye-Jin Lim, SuJi Park, Yujeong Do, SuDong Park**,  
-> *teMatDb: A High-Quality Thermoelectric Material Database with Self-Consistent ZT Filtering*,  
+> *A High-Quality Thermoelectric Material Database with Self-Consistent ZT Filtering*,  
 > arXiv:2505.19150 [cond-mat.mtrl-sci] (2025).  
-> [https://doi.org/10.48550/arXiv.2505.19150](https://doi.org/10.48550/arXiv.2505.19150)  
->  
-> DOI for dataset: [https://doi.org/10.5281/zenodo.15518036](https://doi.org/10.5281/zenodo.15518036)
+> [10.48550/arXiv.2505.19150](https://doi.org/10.48550/arXiv.2505.19150)
 
 ---
 
-## 📄 License
+## License
 
-- Code in this repository (excluding the [`pykeri`](https://github.com/byungkiryu/teMatDb/tree/main/pykeri) subdirectory):  
-  Licensed under the [MIT License](LICENSE)
-- Data files (e.g., `teMatDb272.csv` and other TEP curve sets):  
-  © 2025 Byungki Ryu, distributed under the [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/)
-- The [`pykeri`](https://github.com/byungkiryu/teMatDb/tree/main/pykeri) module is developed and maintained separately, and is subject to its own license.
+| Component | License and attribution |
+|---|---|
+| teMatDb data, including teMatDb272 | © 2025 Byungki Ryu. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Credit the source, link to the license and indicate any changes. |
+| teMatDb code, excluding `pykeri/` | © 2025 Byungki Ryu. [MIT License](./LICENSE). |
+| [`pykeri/`](./pykeri/) solver | Separate terms apply. [pykeri 2019](./pykeri/README.md) © 2019 Korea Electrotechnology Research Institute (KERI), registration C-2019-043852. |
+| Starrydata2 measurements and metadata used in starryz | [CC BY 4.0](https://starrydata.github.io/hp/license/). Credit the Starrydata project and the relevant source papers. The teMatDb team aligned temperatures and applied classical and Sc-ZT filters to the 2025-05-01 snapshot. |
 
+**pykeri licensing.** Neither the teMatDb code license nor the data license
+grants permission to use `pykeri/`. The [interim research license draft](./pykeri/pykeri_Interim_Research_License_Draft_KO_EN.docx)
+is for review only and has no legal effect.
