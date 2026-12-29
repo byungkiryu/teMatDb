@@ -61,7 +61,7 @@ class TEProp:
     name = None
     
     def __init__(self,xls_filename,sheetname, mat_name=None, color=None):
-        print('test')
+        # print('test print in TEProp_xls')
         self._xls_filename = xls_filename
         self._sheetname = sheetname
         if color is not None:

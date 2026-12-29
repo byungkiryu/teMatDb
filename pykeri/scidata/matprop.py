@@ -82,11 +82,13 @@ class MatProp:
             elif interp_opt[MatProp.OPT_INTERP] == MatProp.INTERP_LINEAR_W_CONST_EXTRAP:
                 x = tuple( x )
                 y = tuple( y )
-                self.__interp_func = interp1d(x,y,kind='linear', bounds_error=False, fill_value=(x[0], x[-1]))
+                # self.__interp_func = interp1d(x,y,kind='linear', bounds_error=False, fill_value=(x[0], x[-1]))  ## 외삽에러수정 2026-12-29
+                self.__interp_func = interp1d(x,y,kind='linear', bounds_error=False, fill_value=(y_at_left_end, y_at_right_end))
             elif interp_opt[MatProp.OPT_INTERP] == MatProp.INTERP_LINEAR_W_ZERO_EXTRAP:
                 x = tuple( x )
                 y = tuple( y )
-                self.__interp_func = interp1d(x,y,kind='linear', bounds_error=False, fill_value=(x[0], 0.0))
+                # self.__interp_func = interp1d(x,y,kind='linear', bounds_error=False, fill_value=(x[0], 0.0))  ## 외삽에러수정 2026-12-29
+                self.__interp_func = interp1d(x,y,kind='linear', bounds_error=False, fill_value=(0.0, 0.0))
             else:
                 raise ValueError("Invalid interpolation method.")
         else:
