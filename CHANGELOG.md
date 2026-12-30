@@ -21,6 +21,8 @@ The sample IDs, DOIs, raw and interpolated property values, and Sc-ZT filtering
 results are unchanged. Both versions of teMatDb272 contain 272 samples from
 262 papers.
 
+We thank Devon Merancio (Open Question Register) for identifying and reporting the composition-related metadata errors in samples 15, 55, and 115.
+
 ## v1.1.6 · Original data
 
 [Metadata workbook (2025-05-14)](./_tematdb_v1.1.6_metadata-20250514.xlsx) · [teMatDb272 (2025-05-15)](./teMatDb_publication/teMatDb272_dataset_20250515/)
